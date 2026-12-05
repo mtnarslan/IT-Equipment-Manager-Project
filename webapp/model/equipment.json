@@ -1,0 +1,83 @@
+{
+  "nextId": 7,
+  "equipment": [
+    {
+      "id": 1,
+      "name": "Dell Latitude 5540",
+      "category": "Laptop",
+      "brand": "Dell",
+      "serialNumber": "DL-2024-001",
+      "assignedTo": "Metin Arslan",
+      "location": "Berlin",
+      "status": "In Use",
+      "purchasePrice": 1200,
+      "purchaseDate": "2024-03-15",
+      "notes": "Developer laptop"
+    },
+    {
+      "id": 2,
+      "name": "HP EliteBook 840",
+      "category": "Laptop",
+      "brand": "HP",
+      "serialNumber": "HP-2024-002",
+      "assignedTo": "Anna Schmidt",
+      "location": "Dortmund",
+      "status": "In Use",
+      "purchasePrice": 1100,
+      "purchaseDate": "2024-05-10",
+      "notes": "Office laptop"
+    },
+    {
+      "id": 3,
+      "name": "Dell UltraSharp 27",
+      "category": "Monitor",
+      "brand": "Dell",
+      "serialNumber": "DL-MON-003",
+      "assignedTo": "",
+      "location": "Berlin",
+      "status": "Available",
+      "purchasePrice": 450,
+      "purchaseDate": "2024-06-20",
+      "notes": "27 inch monitor"
+    },
+    {
+      "id": 4,
+      "name": "Logitech MX Keys",
+      "category": "Keyboard",
+      "brand": "Logitech",
+      "serialNumber": "LG-KB-004",
+      "assignedTo": "Ali Yilmaz",
+      "location": "Köln",
+      "status": "In Use",
+      "purchasePrice": 100,
+      "purchaseDate": "2024-08-12",
+      "notes": "Wireless keyboard"
+    },
+    {
+      "id": 5,
+      "name": "Samsung Galaxy S24",
+      "category": "Phone",
+      "brand": "Samsung",
+      "serialNumber": "SM-PH-005",
+      "assignedTo": "",
+      "location": "Berlin",
+      "status": "Available",
+      "purchasePrice": 900,
+      "purchaseDate": "2025-01-15",
+      "notes": "Company mobile phone"
+    },
+    {
+      "id": 6,
+      "name": "Lenovo ThinkPad USB-C Dock",
+      "category": "Accessory",
+      "brand": "Lenovo",
+      "serialNumber": "LN-ACC-006",
+      "assignedTo": "",
+      "location": "Dortmund",
+      "status": "Maintenance",
+      "purchasePrice": 180,
+      "purchaseDate": "2024-09-01",
+      "notes": "USB-C docking station"
+    }
+  ]
+}
