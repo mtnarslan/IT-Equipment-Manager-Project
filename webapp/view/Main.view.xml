@@ -1,88 +1,163 @@
-<mvc:View controllerName="itequipmentmanager.controller.Main"
+
+<mvc:View
+    controllerName="itequipmentmanager.controller.Main"
     xmlns:mvc="sap.ui.core.mvc"
     xmlns:core="sap.ui.core"
     xmlns="sap.m">
+
     <Page id="page" title="IT Equipment Manager">
-        <VBox id="vbox1">
+        <VBox id="vbox1" class="sapUiSmallMargin">
+
             <Title text="Equipment Overview" class="sapUiSmallMargin" />
-            <Text id="text1" text="Managed company IT equipment" class="sapUiSmallMargin"/>
-            <Label text="Search" labelFor="searchInput"  /> 
+            <Text
+                id="text1"
+                text="Managed company IT equipment"
+                class="sapUiSmallMargin"
+            />
+
+            <Label text="Search" labelFor="searchInput" />
             <Input id="searchInput" />
+
             <HBox id="hbox1">
-                <Button id="searchButton" text="Search" press=".onSearchPress" class="sapUiTinyMargin"/>
-                <Button id="clearButton" text="Clear" press=".onClearPress" />
+                <Button
+                    id="searchButton"
+                    text="Search"
+                    press=".onSearchPress"
+                    class="sapUiTinyMargin"
+                />
+                <Button
+                    id="clearButton"
+                    text="Clear"
+                    press=".onClearPress"
+                />
             </HBox>
-            
-            <MessageStrip id="messageStrip" text="Hallo"></MessageStrip>
-            <HBox id="hbox2" >
-               <Select id="categorySelect" selectedKey="all"  change=".applyFilters">
+
+            <MessageStrip id="messageStrip" text="Hallo" />
+
+            <HBox id="hbox2" alignItems="Center" class="sapUiSmallMarginTop sapUiSmallMarginBottom">
+
+        <Label text="Category" labelFor="categorySelect" class="sapUiTinyMarginEnd"/>
+        <Select
+            id="categorySelect"
+            selectedKey="all"
+            change=".onApplyFilters"
+             class="sapUiTinyMarginEnd">
+            <items>
+                <core:Item key="all" text="All Categories" />
+                <core:Item key="Laptop" text="Laptop" />
+                <core:Item key="Monitor" text="Monitor" />
+                <core:Item key="Keyboard" text="Keyboard" />
+                <core:Item key="Phone" text="Phone" />
+                <core:Item key="Accessory" text="Accessory" />
+            </items>
+        </Select>
+
+        <Label text="Status" labelFor="statusSelect" class="sapUiTinyMarginEnd" />
+        <Select
+            id="statusSelect"
+            selectedKey="all"
+            change=".onApplyFilters"
+             class="sapUiTinyMarginEnd">
+            <items>
+                <core:Item key="all" text="All Statuses" />
+                <core:Item key="In Use" text="In Use" />
+                <core:Item key="Available" text="Available" />
+                <core:Item key="Maintenance" text="Maintenance" />
+            </items>
+        </Select>
+
+        <Label text="Sort" labelFor="sortSelect" class="sapUiTinyMarginEnd" />
+        <Select
+            id="sortSelect"
+            selectedKey="original"
+            change=".onApplySorter"
+           >
+            <items>
+                <core:Item key="original" text="Original" />
+                <core:Item key="AZ" text="A to Z" />
+                <core:Item key="ZA" text="Z to A" />
+                <core:Item key="priceAsc" text="Price: Low to High" />
+                <core:Item key="priceDesc" text="Price: High to Low" />
+            </items>
+        </Select>
+
+        <Button
+            id="newEquipment"
+            text="New Equipment"
+            press=".onNewEquipment"
+            class="sapUiSmallMarginBegin"
+        />
+
+    </HBox>
+
+                <Label id="tableLabel" text="Equipment" labelFor="equipmentTable" />
+
+                <Table id="equipmentTable" items="{/equipment}" class="sapUiSmallMargin">
+
+                    <columns>
+
+                        <Column width="4em">
+                            <Text text="ID" />
+                        </Column>
+                        <Column width="10em">
+                            <Text text="Name" />
+                        </Column>
+                        <Column width="10em">
+                            <Text text="Category" />
+                        </Column>
+                        <Column width="10em">
+                            <Text text="Brand" />
+                        </Column>
+                        <Column width="10em">
+                            <Text text="Assigned To" />
+                        </Column>
+                        <Column width="10em">
+                            <Text text="Status" />
+                        </Column>
+                        <Column width="10em">
+                            <Text text="Purchase Price (€)" />
+                        </Column>
+                        <Column hAlign="Begin">
+                            <Text text="Actions" />
+                        </Column>
+                    </columns>
+
                 <items>
-                    <core:Item key="all" text="All" />
-                    <core:Item key="laptop" text="Laptop" />
-                    <core:Item key="monitor" text="Monitor" />
-                    <core:Item key="keyboard" text="Keyboard" />
-                    <core:Item key="phone" text="Phone" />
-                    <core:Item key="accessory" text="Accessory" />
-                </items>
-                
-            </Select>
-            <Label id="statusCategory" labelFor="statusSelect" text="Status"></Label>
-            <Select id="statusSelect" selectedKey="all"  change=".applyFilters">
-                <items>
-                    <core:Item key="all" text="All" />
-                    <core:Item key="In Use" text="In Use" />
-                    <core:Item key="available" text="Available" />
-                    <core:Item key="maintenance" text="Maintenance" />
-                </items>
-                
-            </Select> 
-            </HBox>
-            <Label id="selectCategory" labelFor="categorySelect" text="Category "></Label>
-            
-            <Label id="tableLabel" text="Equipments" labelFor="equipmentTable"></Label>
-            <Table id="equipmentTable"  items="{/equipment}" >
-                <columns>
-                    <Column width="12em">
-                        <Text text="Name" />
-                    </Column>
-                    <Column width="12em">
-                        <Text text="Category" />
-                    </Column>
-                    <Column width="12em">
-                        <Text text="Brand" />
-                    </Column>
-                    <Column width="12em">
-                        <Text text="Assigned To" />
-                    </Column>
-                    <Column width="12em">
-                        <Text text="status" />
-                    </Column>
-                    
-                </columns>
-                <items >
-                    <ColumnListItem  type="Active" vAlign="Middle" press=".onEquipmentPress">
-                        <cells >
-                            <Text
-                            text="{name}"
-                           />
-                            <Text
-                            text="{category}" />
-                            <Text
-                            text="{brand}"
-                           />
-                            <Text
-                            text="{assignedTo}" />
-                            <Text
-                            text="{status}" />
-                           
-                            </cells>
+                    <ColumnListItem
+                        type="Active"
+                        vAlign="Middle"
+                        press=".onEquipmentPress">
+
+                        <cells>
+                            <Text text="{id}"/>
+                            <Text text="{name}" />
+                            <Text text="{category}" />
+                            <Text text="{brand}" />
+                            <Text text="{assignedTo}" />
+                            <Text text="{status}" />
+                            <Text text="{purchasePrice}" />
+
+                            <HBox wrap="Wrap" justifyContent="Start">
+                                <Button
+                                    icon="sap-icon://edit"
+                                    text="Edit"
+                                    type="Transparent"
+                                    press=".onEditEquipment"
+                                />
+                                <Button
+                                    icon="sap-icon://delete"
+                                    text="Delete"
+                                    type="Transparent"
+                                    press=".onDeleteEquipment"
+                                />
+                            </HBox>
+                        </cells>
+
                     </ColumnListItem>
                 </items>
-            
+
             </Table>
+
         </VBox>
-
-
-
     </Page>
 </mvc:View>

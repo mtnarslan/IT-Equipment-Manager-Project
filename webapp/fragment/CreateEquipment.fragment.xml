@@ -1,0 +1,99 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+  
+    >
+
+        <Dialog id="dialogEquipment"  title="{editor>/dialogTitle}" contentWidth="32rem" draggable="true">
+            
+
+            <content>
+               
+                <VBox id="vboxEquipment">
+
+                    <Label text="Equipment Name" labelFor="nameDialog" required="true" />
+                    <Input
+                        id="nameDialog" value="{editor>/draft/name}"
+                        placeholder="For example: Dell Ultra Basic 2743"
+                    />
+
+                    <Label text="Category"  labelFor="categoryDialog" required="true"/>
+                    <Select
+                        id="categoryDialog"
+                        selectedKey="{editor>/draft/category}"
+                    >
+                        <core:Item key="Laptop" text="Laptop" />
+                        <core:Item key="Monitor" text="Monitor" />
+                        <core:Item key="Keyboard" text="Keyboard" />
+                        <core:Item key="Phone" text="Phone" />
+                        <core:Item key="Accessory" text="Accessory" />
+                    </Select>
+
+                    <Label text="Brand Name" labelFor="equipmentBrand" />
+                    <Input
+                        id="equipmentBrand"
+                        value="{editor>/draft/brand}"
+                        placeholder="Dell, HP etc."
+                    />
+
+                    <Label text="Serial Number" labelFor="serialNumber" required="true" />
+                    <Input id="serialNumber" value="{editor>/draft/serialNumber}" />
+
+                    <Label text="Assigned To" labelFor="assignedTo" />
+                    <Input id="assignedTo" value="{editor>/draft/assignedTo}"/>
+
+                    <Label text="Location" labelFor="location" />
+                    <Input id="location" value="{editor>/draft/location}"/>
+
+                    <Label text="Status" labelFor="equipmentStatusSelect" required="true"/>
+                    <Select
+                        id="equipmentStatusSelect"
+                        selectedKey="{editor>/draft/status}"
+                    >
+                        <core:Item key="Available" text="Available" />
+                        <core:Item key="In Use" text="In Use" />
+                        <core:Item key="Maintenance" text="Maintenance" />
+                    </Select>
+
+                    <Label text="Purchase Price (€)" labelFor="equipmentPriceInput" />
+                    <Input
+                        id="equipmentPriceInput"
+                        value="{editor>/draft/purchasePrice}"
+                        type="Number"
+                        placeholder="Enter purchase price"
+                    />
+
+                    <Label text="Purchase Date" labelFor="equipmentDatePicker" required="true" />
+                    <DatePicker
+                        id="equipmentDatePicker"
+                        value="{editor>/draft/purchaseDate}"
+                        placeholder="Select purchase date"
+                        displayFormat="yyyy-MM-dd"
+                        valueFormat="yyyy-MM-dd"
+                    />
+
+                    <Label text="Notes" labelFor="equipmentNotesInput" />
+                    <TextArea
+                        id="equipmentNotesInput"
+                        value="{editor>/draft/notes}"
+                        placeholder="Enter additional notes"
+                        rows="3"
+                    />
+
+                </VBox>
+
+            
+            </content>
+
+            <beginButton>
+               <Button id="saveEquipment" text="Save" press=".onSaveEquipment"/>
+            </beginButton>
+            <endButton>
+                <Button id="cancelEquipment" text="Cancel" press=".onCancelEquipment"/>
+
+            </endButton>
+
+        </Dialog>
+
+</core:FragmentDefinition>
+

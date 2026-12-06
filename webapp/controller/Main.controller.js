@@ -5,17 +5,67 @@ sap.ui.define(
     "sap/m/MessageToast",
     "sap/ui/model/Filter",
     "sap/ui/model/FilterOperator",
+    "sap/ui/model/Sorter",
+    "sap/m/MessageBox",
   ],
-  (Controller, JSONModel, MessageToast, Filter, FilterOperator) => {
+  (
+    Controller,
+    JSONModel,
+    MessageToast,
+    Filter,
+    FilterOperator,
+    Sorter,
+    MessageBox,
+  ) => {
     "use strict";
 
     return Controller.extend("itequipmentmanager.controller.Main", {
+      _pEquipmentDialog: undefined,
+
       onInit() {
         const oEquipmentModel = new JSONModel();
         oEquipmentModel.loadData("/model/equipment.json");
 
         this.getView().setModel(oEquipmentModel);
-        const oModel = this.getView().getModel();
+
+        const oEditorModel = new JSONModel({
+          editingId: null,
+          dialogTitle: "New equipment",
+          draft: {
+            name: "",
+            category: "Laptop",
+            brand: "",
+            serialNumber: "",
+            assignedTo: "",
+            location: "",
+            status: "In Use",
+            purchasePrice: 0,
+            purchaseDate: "",
+            notes: "",
+          },
+        });
+        this.getView().setModel(oEditorModel, "editor");
+      },
+      onNewEquipment() {
+        this.getView()
+          .getModel("editor")
+          .setData({
+            editingId: null,
+            dialogTitle: "New equipment",
+            draft: {
+              name: "",
+              category: "Laptop",
+              brand: "",
+              serialNumber: "",
+              assignedTo: "",
+              location: "",
+              status: "In Use",
+              purchasePrice: 0,
+              purchaseDate: "",
+              notes: "",
+            },
+          });
+        this._onOpenDialog();
       },
       onSearchPress() {
         const sSearchText = this.byId("searchInput").getValue();
@@ -41,14 +91,14 @@ sap.ui.define(
         // console.log(sPath);
         // console.log(oContext);
       },
-      applyFilters() {
+      onApplyFilters() {
         const oSelectedCategory = this.byId("categorySelect").getSelectedKey();
         const oSelectedStatus = this.byId("statusSelect").getSelectedKey();
         const oBinding = this.byId("equipmentTable").getBinding("items");
 
-        console.log(oSelectedCategory);
-        console.log(oSelectedStatus);
-        console.log(oBinding);
+        // console.log(oSelectedCategory);
+        // console.log(oSelectedStatus);
+        // console.log(oBinding);
         const oCategoryFilter = new Filter(
           "category",
           FilterOperator.EQ,
@@ -79,6 +129,108 @@ sap.ui.define(
           oBinding.filter(oNewFilter);
           return;
         }
+      },
+      onApplySorter(oEvent) {
+        const oSortKey = oEvent.getSource().getSelectedKey();
+        const oBinding = this.byId("equipmentTable").getBinding("items");
+
+        if (oSortKey === "original") {
+          oBinding.sort(new Sorter("id", false));
+        } else if (oSortKey === "AZ") {
+          oBinding.sort(new Sorter("name", false));
+        } else if (oSortKey === "ZA") {
+          oBinding.sort(new Sorter("name", true));
+        } else if (oSortKey === "priceAsc") {
+          oBinding.sort(new Sorter("purchasePrice", false));
+        } else if (oSortKey === "priceDesc") {
+          oBinding.sort(new Sorter("purchasePrice", true));
+        }
+      },
+
+      async _onOpenDialog() {
+        if (!this._pEquipmentDialog) {
+          this._pEquipmentDialog = this.loadFragment({
+            name: "itequipmentmanager.fragment.CreateEquipment",
+          });
+        }
+        const oDialog = await this._pEquipmentDialog;
+
+        oDialog.open();
+      },
+
+      onCancelEquipment() {
+        this.byId("dialogEquipment").close();
+        this.getView()
+          .getModel("editor")
+          .setData("editor", {
+            editingId: null,
+            dialogTitle: "New equipment",
+            draft: {
+              name: "",
+              category: "Laptop",
+              brand: "",
+              serialNumber: "",
+              assignedTo: "",
+              location: "",
+              status: "In Use",
+              purchasePrice: 0,
+              purchaseDate: "",
+              notes: "",
+            },
+          });
+      },
+
+      onDeleteEquipment(oEvent) {
+        const oEquipment = oEvent.getSource().getBindingContext().getObject();
+
+        const oEquipmentModel = this.getView().getModel();
+        const aEquipment = oEquipmentModel.getProperty("/equipment");
+        const deleteId = oEquipment.id;
+
+        MessageBox.confirm(
+          `Are you sure you want to delete ${oEquipment.name} ?`,
+          {
+            onClose(sAction) {
+              if (sAction !== "OK") {
+                return;
+              }
+              const aFilteredEquipment = aEquipment.filter((value) => {
+                return value.id !== deleteId;
+              });
+
+              oEquipmentModel.setProperty("/equipment", aFilteredEquipment);
+              MessageToast.show("Equipment deleted");
+            },
+          },
+        );
+
+        console.log(deleteId);
+      },
+
+      onSaveEquipment() {},
+
+      onEditEquipment(oEvent) {
+        const oEquipment = oEvent.getSource().getBindingContext().getObject();
+
+        this.getView()
+          .getModel("editor")
+          .setData({
+            editingId: oEquipment.id,
+            dialogTitle: "Edit equipment",
+            draft: {
+              name: oEquipment.name,
+              category: oEquipment.category,
+              brand: oEquipment.brand,
+              serialNumber: oEquipment.serialNumber,
+              assignedTo: oEquipment.assignedTo,
+              location: oEquipment.location,
+              status: oEquipment.status,
+              purchasePrice: oEquipment.purchasePrice,
+              purchaseDate: Date(oEquipment.purchaseDate),
+              notes: oEquipment.notes,
+            },
+          });
+        this._onOpenDialog();
       },
     });
   },
