@@ -160,24 +160,7 @@ sap.ui.define(
 
       onCancelEquipment() {
         this.byId("dialogEquipment").close();
-        this.getView()
-          .getModel("editor")
-          .setData("editor", {
-            editingId: null,
-            dialogTitle: "New equipment",
-            draft: {
-              name: "",
-              category: "Laptop",
-              brand: "",
-              serialNumber: "",
-              assignedTo: "",
-              location: "",
-              status: "In Use",
-              purchasePrice: 0,
-              purchaseDate: "",
-              notes: "",
-            },
-          });
+        this._resetEditor();
       },
 
       onDeleteEquipment(oEvent) {
@@ -207,7 +190,72 @@ sap.ui.define(
         console.log(deleteId);
       },
 
-      onSaveEquipment() {},
+      onSaveEquipment() {
+        const oEditorModel = this.getView().getModel("editor");
+        const oEquipmentModel = this.getView().getModel();
+        const oDraft = oEditorModel.getProperty("/draft");
+
+        if (!oDraft.name.trim()) {
+          MessageBox.error("Please enter an equipment name.");
+          return;
+        }
+        if (!oDraft.serialNumber.trim()) {
+          MessageBox.error("Please enter a serial number.");
+          return;
+        }
+        if (!oDraft.category) {
+          MessageBox.error("Please select a category.");
+          return;
+        }
+        if (!oDraft.status) {
+          MessageBox.error("Please select a status.");
+          return;
+        }
+        if (!oDraft.purchaseDate) {
+          MessageBox.error("Please select a purchase date.");
+          return;
+        }
+
+        const oEquipment = {
+          id: oEditorModel.getProperty("/editingId"),
+          name: oDraft.name.trim(),
+          category: oDraft.category,
+          brand: oDraft.brand.trim(),
+          serialNumber: oDraft.serialNumber.trim(),
+          assignedTo: oDraft.assignedTo.trim(),
+          location: oDraft.location.trim(),
+          status: oDraft.status,
+          purchasePrice: Number(oDraft.purchasePrice) || 0,
+          purchaseDate: oDraft.purchaseDate,
+          notes: oDraft.notes.trim(),
+        };
+
+        const aEquipment = oEquipmentModel.getProperty("/equipment");
+
+        if (oEquipment.id === null) {
+          const iNextId = oEquipmentModel.getProperty("/nextId");
+          oEquipment.id = iNextId;
+          oEquipmentModel.setProperty("/equipment", [...aEquipment, oEquipment]);
+          oEquipmentModel.setProperty("/nextId", iNextId + 1);
+          MessageToast.show("Equipment created");
+        } else {
+          const iIndex = aEquipment.findIndex(
+            (oItem) => oItem.id === oEquipment.id,
+          );
+          if (iIndex === -1) {
+            MessageBox.error("The equipment record could not be found.");
+            return;
+          }
+          oEquipmentModel.setProperty(
+            `/equipment/${iIndex}`,
+            oEquipment,
+          );
+          MessageToast.show("Equipment updated");
+        }
+
+        this.byId("dialogEquipment").close();
+        this._resetEditor();
+      },
 
       onEditEquipment(oEvent) {
         const oEquipment = oEvent.getSource().getBindingContext().getObject();
@@ -226,11 +274,32 @@ sap.ui.define(
               location: oEquipment.location,
               status: oEquipment.status,
               purchasePrice: oEquipment.purchasePrice,
-              purchaseDate: Date(oEquipment.purchaseDate),
+              purchaseDate: oEquipment.purchaseDate,
               notes: oEquipment.notes,
             },
           });
         this._onOpenDialog();
+      },
+
+      _resetEditor() {
+        this.getView()
+          .getModel("editor")
+          .setData({
+            editingId: null,
+            dialogTitle: "New equipment",
+            draft: {
+              name: "",
+              category: "Laptop",
+              brand: "",
+              serialNumber: "",
+              assignedTo: "",
+              location: "",
+              status: "In Use",
+              purchasePrice: 0,
+              purchaseDate: "",
+              notes: "",
+            },
+          });
       },
     });
   },
